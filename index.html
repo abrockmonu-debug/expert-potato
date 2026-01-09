@@ -1,0 +1,933 @@
+<html lang="en"><head><script>(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkMTFlZDM5MmY5YzMwZjkyMGE1OGIzYmQ1NGUyZTI3MjIxZTkwMjQiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMjk2MzcyMzcxMTE3NDcxMDU5OCIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzBjNzUxOWExMWU2ODFmY2NfaW5kZXguaHRtbC05MTAifSwiZXhwIjoxNzY3OTc2OTIzLCJpYXQiOjE3Njc5NzMzMjMsImFsZyI6IlJTMjU2In0.RGp0M1oID_iIzAyKGiN4Zpv_Ij6tPvgLDBI4x1NRF3dDUetYspZ1ZPZ43osk4cIh5IQiWqPs-qMm8PsyP6ETwRfvY1G2tN9L3nh2FRCorTgWdoam7Vp6jSEh_MCQJhgpFEdP2-V0YgVPL3YSP_sGi1JWt2NO2O6IicgWJ5ezdW_BymoblKGEfmtf7D4vwHsTjTGdRkr7wdeDX68dWXtpoXBPxpdYaW0KIRugHxgQu-odo1FIGlkn09XP6Wfhwn9SNgewvgZ0fgBHYLG4CeqeMWd6s6LYbs06N9r646Zjy4F75O3f7n7ALO7RuU3AF7bmNiinyZO4l_RmqsYv2UfIRA","c_0c7519a11e681fcc_index.html-910")</script><script>'use strict';var h=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function l(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var n=l(this);
+function p(a,b){if(b)a:{var d=n;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&h(d,a,{configurable:!0,writable:!0,value:b})}}function r(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function t(a){return r(a())}
+p("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});p("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function u(a,b){const d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);const c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var v=(()=>{let a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){const b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let x=null;function y(a={}){return x?x:a.l?x=a.l:x=w(window.getComputedStyle(document.documentElement))}function z(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function A(a,b={}){var d;if(!(d=b.width)){d=z(a,"border-left-width");var c=z(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=z(a,"border-top-width"),c=z(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function B(a){return new Promise((b,d)=>{const c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function C(a){return t(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function D(a,b,d){return t(function*(){const c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return C(c)})}
+var E=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||E(a,b)};function F(a,b){return y(b).map(d=>{const c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function G(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=v();try{b.className=`${b.className} ${f}`}catch(k){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=F(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function H(a){return a.search(/^(data:)/)!==-1}function I(a,b,d){return t(function*(){const c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);const e=yield c.blob();return new Promise((f,g)=>{const k=new FileReader;k.onerror=g;k.onloadend=()=>{try{f(d({o:c,result:k.result}))}catch(m){g(m)}};k.readAsDataURL(e)})})}const J={};function K(a,b,d){let c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function L(a,b,d){return t(function*(){const c=K(a,b,d.C);if(J[c]!=null)return J[c];d.u&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());let e;try{const f=yield I(a,d.i,({o:g,result:k})=>{b||(b=g.headers.get("Content-Type")||"");return k.split(/,/)[1]});e=`data:${b};base64,${f}`}catch(f){e=d.B||""}return J[c]=e})};const M={P:"application/font-woff",R:"application/font-woff",N:"application/font-truetype",v:"application/vnd.ms-fontobject",H:"image/png",F:"image/jpeg",D:"image/jpeg",A:"image/gif",M:"image/tiff",L:"image/svg+xml",O:"image/webp"};function N(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function O(a){return t(function*(){const b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):B(b)})}function aa(a,b){return t(function*(){if(a.currentSrc){var d=document.createElement("canvas");const c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return B(d)}d=a.poster;d=yield L(d,M[N(d).toLowerCase()]||"",b);return B(d)})}
+function ba(a,b){return t(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield P(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ca(a,b){return t(function*(){return E(a,HTMLCanvasElement)?O(a):E(a,HTMLVideoElement)?aa(a,b):E(a,HTMLIFrameElement)?ba(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function da(a,b,d){return t(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;let c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(E(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||E(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>P(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function ea(a,b,d){const c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):y(d).forEach(f=>{let g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);E(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function fa(a,b){E(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function ha(a,b){return t(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){const g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield P(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function P(a,b,d){return t(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ca(c,b)).then(c=>da(a,c,b)).then(c=>{E(c,Element)&&(ea(a,c,b),G(a,c,":before",b),G(a,c,":after",b),E(a,HTMLTextAreaElement)&&(c.textContent=a.value),E(a,HTMLInputElement)&&c.setAttribute("value",a.value),fa(a,c));return c}).then(c=>ha(c,b)):null})};const Q=/url\((['"]?)([^'"]+?)\1\)/g,ia=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,ja=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function ka(a){const b=[];a.replace(Q,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!H(d))}
+function la(a,b,d,c){return t(function*(){try{const e=d?(new URL(b,d||void 0)).toString():b;let f;f=yield L(e,M[N(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function ma(a,{I:b}){return b?a.replace(ja,d=>{for(;;){const [c,,e]=ia.exec(d)||[],f=c,g=e;if(!g)return"";if(g===b)return`src: ${f};`}}):a}
+function R(a,b,d){return t(function*(){if(a.search(Q)===-1)return a;const c=ma(a,d);return ka(c).reduce((e,f)=>e.then(g=>la(g,f,b,d)),Promise.resolve(c))})};function S(a,b,d){return t(function*(){var c;const e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield R(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function na(a,b){return t(function*(){(yield S("background",a,b))||(yield S("background-image",a,b));(yield S("mask",a,b))||(yield S("-webkit-mask",a,b))||(yield S("mask-image",a,b))||(yield S("-webkit-mask-image",a,b))})}
+function oa(a,b){return t(function*(){const d=E(a,HTMLImageElement);if(d&&!H(a.src)||E(a,SVGImageElement)&&!H(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield L(c,M[N(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.m?(...k)=>{try{f(b.m(...k))}catch(m){g(m)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function pa(a,b){return t(function*(){const d=w(a.childNodes).map(c=>T(c,b));yield Promise.all(d).then(()=>a)})}function T(a,b){return t(function*(){E(a,Element)&&(yield na(a,b),yield oa(a,b),yield pa(a,b))})};const U={};function V(a){return t(function*(){var b=U[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return U[a]=b})}function W(a,b){return t(function*(){let d=a.cssText;const c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>t(function*(){let g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return I(g,b.i,({result:k})=>{d=d.replace(f,`url(${k})`);return[f,k]})}));return Promise.all(e).then(()=>d)})}
+function X(a){if(a==null)return[];const b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function qa(a,b){return t(function*(){const d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let k=g+1;f=V(f.href).then(m=>W(m,b)).then(m=>X(m).forEach(q=>{try{e.insertRule(q,q.startsWith("@import")?k+=1:e.cssRules.length)}catch(Da){}})).catch(()=>{});c.push(f)}})}catch(f){const g=a.find(k=>k.href==null)||document.styleSheets[0];e.href!=null&&c.push(V(e.href).then(k=>W(k,b)).then(k=>X(k).forEach(m=>{g.insertRule(m,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function ra(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(Q)!==-1)}function sa(a,b){return t(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=w(a.ownerDocument.styleSheets);d=yield qa(d,b);return ra(d)})}
+function ta(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}const d=new Set;b(a);return d}function ua(a,b){return t(function*(){const d=yield sa(a,b),c=ta(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>R(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function va(a,b){return t(function*(){const d=b.j!=null?b.j:b.K?null:yield ua(a,b);if(d){const c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function wa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b),e=yield P(a,b,!0);yield va(e,b);yield T(e,b);u(e,b);return yield D(e,d,c)})}
+function xa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b);var e=yield wa(a,b);e=yield B(e);const f=document.createElement("canvas"),g=f.getContext("2d"),k=b.G||window.devicePixelRatio||1,m=b.h||d,q=b.g||c;f.width=m*k;f.height=q*k;!b.J&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=
+16384));f.style.width=`${m}`;f.style.height=`${q}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function ya(a,b={}){return t(function*(){return(yield xa(a,b)).toDataURL()})};const za=["gemini.google.com","corp.google.com","proxy.googlers.com"];function Y(){return document.body.querySelectorAll('[class*="animate"]').length>0}function Z(a){return t(function*(){try{return yield ya(a,{h:a.offsetWidth,g:a.offsetHeight})}catch(d){var b=a.offsetHeight;const c=document.createElement("canvas");c.width=a.offsetWidth;c.height=b;return c.toDataURL("image/png")}})}
+function Aa(){return t(function*(){const a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ba(a){return t(function*(){let b=document.body;if(Y()){var d=yield Aa();b=d;document.body.appendChild(d)}d=yield Z(b);Y()&&document.body.removeChild(b);window.parent.postMessage({type:"SEND_SCREENSHOT",image:d,topOffset:document.documentElement.scrollTop},a.origin)})}function Ca(a){return t(function*(){const b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}
+window.addEventListener("message",a=>t(function*(){if(za.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ba(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ca(a)))}}));
+</script><script>(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script>
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script>((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-2.5-flash-preview-09-2025","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-2.5-flash-image-preview","imageTransformModelName":"gemini-3-pro-image-preview-11-2025","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"]})</script><script>(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Zubi 2048: Source &amp; Clipboard</title>
+    <style>
+        :root {
+            --bg: #020205; --gold: #f1c40f;
+            --blue-deep: #0a192f; --danger: #e74c3c;
+            --gem-color: #00f2ff; --success: #2ecc71;
+        }
+        body {
+            display: flex; flex-direction: column; align-items: center; 
+            background: var(--bg); font-family: 'Segoe UI', sans-serif; 
+            color: white; margin: 0; padding-bottom: 20px; overflow: hidden; touch-action: none;
+        }
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle at center, #0a192f 0%, #000 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 2000;
+        }
+        .hidden { display: none !important; }
+        
+        .header { width: 100%; max-width: 440px; padding: 10px; box-sizing: border-box;}
+        .stat-bar { 
+            background: var(--blue-deep); border: 2px solid var(--gold); border-radius: 15px; 
+            padding: 10px; display: flex; justify-content: space-between; align-items: center; 
+            margin-bottom: 8px; position: relative; 
+        }
+        
+        .timer-display {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold; color: var(--gem-color); font-size: 18px;
+        }
+
+        #zubi-display { background: #000; border: 2px solid var(--gold); border-radius: 12px; height: 45px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; font-size: 16px; width: 100%; }
+        
+        #canvas-container { background: #001f3f; padding: 10px; border-radius: 20px; border: 4px solid #0a192f; position: relative; }
+        canvas#gameCanvas { background: #050a14; border-radius: 10px; display: block; }
+        
+        .game-over-overlay, .source-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); border-radius: 15px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 100; text-align: center; padding: 10px; box-sizing: border-box;
+        }
+        
+        #source-text {
+            width: 100%; height: 70%; background: #000; color: #0f0;
+            font-family: monospace; font-size: 8px; text-align: left;
+            overflow: auto; white-space: pre; padding: 10px; border: 1px solid #333; margin-bottom: 10px;
+        }
+
+        .shop-container {
+            width: 100%; max-width: 440px; margin-top: 10px; height: 160px;
+            background: #0a192f; border-radius: 15px; border: 2px solid #1e3a8a;
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        .shop-header {
+            padding: 5px 10px; font-size: 11px; font-weight: bold; color: var(--gold);
+            border-bottom: 1px solid #1e3a8a; background: rgba(0,0,0,0.3);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        
+        .booster-list {
+            display: flex; flex-wrap: nowrap; overflow-x: auto; padding: 10px; gap: 10px;
+            scroll-snap-type: x mandatory;
+        }
+        .booster-item {
+            flex: 0 0 110px; height: 110px; background: #111; border: 1px solid #333;
+            border-radius: 10px; display: flex; flex-direction: column; align-items: center;
+            justify-content: center; padding: 5px; scroll-snap-align: start; cursor: pointer;
+        }
+        .b-cost { color: var(--gold); font-size: 10px; font-weight: 900; }
+        .b-name { font-size: 9px; text-align: center; margin-top: 4px; font-weight: bold; }
+
+        .floating-gem {
+            position: absolute; color: var(--gem-color); font-weight: bold; font-size: 16px;
+            pointer-events: none; animation: floatUp 1s ease-out forwards; z-index: 5000;
+        }
+        @keyframes floatUp { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-70px); opacity: 0; } }
+
+        .btn-main { background: var(--gold); color: black; border: none; padding: 12px 30px; border-radius: 20px; font-weight: 900; cursor: pointer; margin: 5px; box-shadow: 0 4px 0 #b8860b; }
+        .btn-danger { background: var(--danger); color: white; border: none; padding: 10px 20px; border-radius: 20px; font-weight: 900; cursor: pointer; margin: 5px; }
+        .btn-success { background: var(--success); color: white; border: none; padding: 8px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+        .btn-close { background: #333; color: white; border: none; padding: 8px 20px; border-radius: 20px; cursor: pointer; margin-left: 5px;}
+    </style>
+</head>
+<body>
+
+<div id="start-block" class="overlay hidden">
+    <h1 style="color:var(--gold); font-size:42px; margin:0;">ZUBI 2048</h1>
+    <p style="color:var(--gem-color);">Move: 690M 💎 | Merge: 1.38B 💎</p>
+    <button class="btn-main" onclick="initGame()">START SURVIVAL</button>
+</div>
+
+<div class="header">
+    <div class="stat-bar">
+        <div><span style="font-size:10px; color:var(--gold);">GEMS 💎</span><br><span id="gem-count" style="font-size:18px; font-weight:900;">13.1B</span></div>
+        <div class="timer-display">⏱️ <span id="stopwatch">00:06</span></div>
+        <div style="text-align:right;"><span style="font-size:10px; color:#aaa;">SCORE</span><br><span id="score-count" style="font-size:14px; font-weight:900;">12</span></div>
+    </div>
+    <div id="zubi-display">How</div>
+</div>
+
+<div id="canvas-container">
+    <canvas id="gameCanvas" width="320" height="320"></canvas>
+    
+    <!-- Source Viewer with Copy -->
+    <div id="source-overlay" class="source-overlay hidden">
+        <h3 style="color:var(--gold); margin: 5px 0;">GAME SOURCE CODE</h3>
+        <div id="source-text"></div>
+        <div style="display: flex;">
+            <button id="copy-btn" class="btn-success" onclick="copySource()">COPY CODE</button>
+            <button class="btn-close" onclick="closeSource()">CLOSE</button>
+        </div>
+    </div>
+
+    <div id="game-over" class="game-over-overlay hidden">
+        <h2 style="color:var(--danger); margin:0;">STALLED</h2>
+        <p style="font-size:14px; color:var(--gold);">Revive to keep your time!</p>
+        <button class="btn-danger" onclick="resetGame()">RESET TIMER &amp; BOARD</button>
+    </div>
+</div>
+
+<div class="shop-container">
+    <div class="shop-header">
+        <span>POWER SHOP</span>
+        <span style="font-size:8px; color:var(--gem-color)">CLONE THE CODE</span>
+    </div>
+    <div class="booster-list" id="booster-list"><div class="booster-item"><div style="font-size:24px">📄</div><div class="b-name">Show Source</div><div class="b-cost">💎 2.0B</div></div><div class="booster-item"><div style="font-size:24px">🪐</div><div class="b-name">Big Crunch</div><div class="b-cost">💎 250.0B</div></div><div class="booster-item"><div style="font-size:24px">🗑️</div><div class="b-name">Delete Min</div><div class="b-cost">💎 1.0B</div></div><div class="booster-item"><div style="font-size:24px">🎲</div><div class="b-name">Shuffle</div><div class="b-cost">💎 5.0B</div></div><div class="booster-item"><div style="font-size:24px">⚛️</div><div class="b-name">Atomize All</div><div class="b-cost">💎 50.0B</div></div><div class="booster-item"><div style="font-size:24px">👁️</div><div class="b-name">Zubicode 1000</div><div class="b-cost">💎 100.0B</div></div></div>
+</div>
+
+<script>
+    const ZUBI_CODES = { 
+        0: "Happening", 1: "How", 2: "Zubi", 3: "Baby", 4: "Whatley", 5: "Are", 6: "You", 7: "Hello", 8: "What", 9: "Is", 10: "Goodbye", 20: "Daylist", 25: "Sorry", 30: "Maths", 40: "Stop", 43: "Wow", 44: "With", 45: "Counting", 46: "By", 47: "Playtime", 48: "Number", 49: "Bed", 50: "Go", 51: "Dont", 59: "Cuddles", 61: "Want", 62: "Like", 71: "Or", 72: "Yes", 73: "No", 74: "Why", 75: "Please", 76: "Calculator", 77: "Countdown", 78: "Count", 79: "Down", 80: "Up", 81: "Can", 82: "We", 83: "Do", 84: "That", 85: "It's", 86: "To", 87: "Some", 88: "Now", 89: "My", 90: "School", 91: "Not", 92: "Finished", 93: "Code", 94: "Talking", 95: "In", 96: "Circles", 97: "Know", 98: "Triangles", 99: "Timer", 100: "Love", 151: "Apple", 152: "Banana", 153: "Bread", 154: "Cheese", 155: "Milk", 156: "Juice", 157: "Cake", 158: "Pizza", 159: "Pasta", 160: "Rice", 161: "Meat", 162: "Egg", 163: "Soup", 164: "Sweet", 165: "Fruit", 166: "Vegetable", 167: "Snack", 168: "Dinner", 169: "Lunch", 170: "Breakfast", 189: "Mummy", 1000: "I" 
+    };
+
+    const REWARD_MOVE = 690000000;
+    const REWARD_MERGE = 1380000000;
+
+    let size = 4, padding = 10, tileSize = 0, board = [], gems = 0, score = 0n;
+    let seconds = 0, timerInterval;
+    let isGameOver = false;
+
+    const canvas = document.getElementById('gameCanvas'), ctx = canvas.getContext('2d');
+
+    const BOOSTERS = [
+        { n: "Show Source", i: "📄", c: 2000000000, a: () => showSource() },
+        { n: "Big Crunch", i: "🪐", c: 250000000000, a: () => mergeAllBlocks() },
+        { n: "Delete Min", i: "🗑️", c: 1000000000, a: () => delVal('min') },
+        { n: "Shuffle", i: "🎲", c: 5000000000, a: () => shuffle() },
+        { n: "Atomize All", i: "⚛️", c: 50000000000, a: () => board = board.map(r => r.map(c => c > 0n ? 1n : 0n)) },
+        { n: "Zubicode 1000", i: "👁️", c: 100000000000, a: () => { updateZubi(1000); board = board.map(r => r.map(c => c < 4n ? 0n : c)); } }
+    ];
+
+    function initGame() {
+        document.getElementById('start-block').classList.add('hidden');
+        tileSize = (320 - (padding * (size + 1))) / size;
+        resetGame();
+        populateShop();
+        requestAnimationFrame(gameLoop);
+    }
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!isGameOver) {
+                seconds++;
+                updateTimerUI();
+            }
+        }, 1000);
+    }
+
+    function updateTimerUI() {
+        const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+        const s = (seconds % 60).toString().padStart(2, '0');
+        document.getElementById('stopwatch').innerText = `${m}:${s}`;
+    }
+
+    function resetGame() {
+        board = Array(size).fill().map(() => Array(size).fill(0n));
+        score = 0n; seconds = 0; isGameOver = false;
+        document.getElementById('game-over').classList.add('hidden');
+        addTile(); addTile();
+        updateUI(); updateTimerUI(); startTimer();
+    }
+
+    function checkGameOver() {
+        let empty = false;
+        for(let r=0; r<size; r++) for(let c=0; c<size; c++) if(board[r][c] === 0n) empty = true;
+        if(empty) return false;
+        for(let r=0; r<size; r++) {
+            for(let c=0; c<size; c++) {
+                let v = board[r][c];
+                if(c < size-1 && v === board[r][c+1]) return false;
+                if(r < size-1 && v === board[r+1][c]) return false;
+            }
+        }
+        return true;
+    }
+
+    function setGameOver() {
+        isGameOver = true;
+        document.getElementById('game-over').classList.remove('hidden');
+    }
+
+    function revive() {
+        isGameOver = false;
+        document.getElementById('game-over').classList.add('hidden');
+    }
+
+    function showSource() {
+        const source = document.documentElement.outerHTML;
+        document.getElementById('source-text').innerText = source;
+        document.getElementById('source-overlay').classList.remove('hidden');
+    }
+
+    function copySource() {
+        const text = document.getElementById('source-text').innerText;
+        const btn = document.getElementById('copy-btn');
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+            document.execCommand('copy');
+            btn.innerText = "COPIED!";
+            setTimeout(() => { btn.innerText = "COPY CODE"; }, 2000);
+        } catch (err) {
+            console.error('Copy failed', err);
+        }
+        document.body.removeChild(textArea);
+    }
+
+    function closeSource() {
+        document.getElementById('source-overlay').classList.add('hidden');
+    }
+
+    function formatNumber(num) {
+        if (num >= 1000000000000) return (num / 1000000000000).toFixed(2) + "T";
+        if (num >= 1000000000) return (num / 1000000000).toFixed(1) + "B";
+        if (num >= 1000000) return (num / 1000000).toFixed(0) + "M";
+        return num.toLocaleString();
+    }
+
+    function addGems(amt) {
+        gems += amt; updateUI(); spawnFloatingGem(amt);
+    }
+
+    function spawnFloatingGem(amt) {
+        const el = document.createElement('div');
+        el.className = 'floating-gem';
+        el.innerText = `+${formatNumber(amt)} 💎`;
+        el.style.left = "50%"; el.style.top = "40%";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1000);
+    }
+
+    function updateUI() {
+        document.getElementById('gem-count').innerText = formatNumber(gems);
+        document.getElementById('score-count').innerText = score.toString();
+    }
+
+    function populateShop() {
+        const list = document.getElementById('booster-list');
+        list.innerHTML = '';
+        BOOSTERS.forEach(b => {
+            const div = document.createElement('div');
+            div.className = 'booster-item';
+            div.innerHTML = `<div style="font-size:24px">${b.i}</div><div class="b-name">${b.n}</div><div class="b-cost">💎 ${formatNumber(b.c)}</div>`;
+            div.onclick = () => {
+                if(gems >= b.c) {
+                    gems -= b.c; b.a(); updateUI();
+                    if (isGameOver) revive();
+                }
+            };
+            list.appendChild(div);
+        });
+    }
+
+    function addTile() {
+        let empty = [];
+        for(let r=0; r<size; r++) for(let c=0; c<size; c++) if(board[r][c] === 0n) empty.push({r,c});
+        if(empty.length) {
+            let {r, c} = empty[Math.floor(Math.random()*empty.length)];
+            board[r][c] = Math.random() > 0.9 ? 2n : 1n;
+        }
+        if (checkGameOver()) setGameOver();
+    }
+
+    function mergeAllBlocks() {
+        let sum = 0n;
+        for(let r=0; r<size; r++) for(let c=0; c<size; c++) { sum += board[r][c]; board[r][c] = 0n; }
+        if(sum > 0n) {
+            board[2][2] = sum; score += sum;
+            updateZubi(sum.toString(2).length - 1);
+        }
+    }
+
+    function move(dir) {
+        if (isGameOver) return;
+        let moved = false; let rotated = rotate(dir);
+        addGems(REWARD_MOVE); 
+        for (let r = 0; r < size; r++) {
+            let row = rotated[r].filter(v => v !== 0n);
+            for (let i = 0; i < row.length - 1; i++) {
+                if (row[i] === row[i+1]) {
+                    row[i] *= 2n; score += row[i];
+                    addGems(REWARD_MERGE); 
+                    updateZubi(row[i].toString(2).length - 1);
+                    row.splice(i+1, 1); moved = true;
+                }
+            }
+            while (row.length < size) row.push(0n);
+            if (JSON.stringify(rotated[r].map(b=>b.toString())) !== JSON.stringify(row.map(b=>b.toString()))) moved = true;
+            rotated[r] = row;
+        }
+        board = unrotate(rotated, dir);
+        if (moved) { addTile(); updateUI(); }
+    }
+
+    function rotate(dir) {
+        let nb = board.map(r => [...r]);
+        if (dir === 'right') nb = nb.map(r => r.reverse());
+        if (dir === 'up') nb = transpose(nb);
+        if (dir === 'down') nb = transpose(nb).map(r => r.reverse());
+        return nb;
+    }
+    function unrotate(rot, dir) {
+        if (dir === 'right') return rot.map(r => r.reverse());
+        if (dir === 'up') return transpose(rot);
+        if (dir === 'down') return transpose(rot.map(r => r.reverse()));
+        return rot;
+    }
+    function transpose(m) { return m[0].map((_, i) => m.map(r => r[i])); }
+
+    function updateZubi(v) { document.getElementById('zubi-display').innerText = ZUBI_CODES[Number(v)] || `Power ${v}`; }
+    
+    function shuffle() { 
+        let f = board.flat().sort(()=>Math.random()-0.5); 
+        for(let i=0;i<16;i++) board[Math.floor(i/4)][i%4]=f[i]; 
+    }
+    
+    function delVal(type) {
+        let v = 0n;
+        board.forEach(r=>r.forEach(c=>{ if(c>0n && (v===0n || c<v)) v=c; }));
+        if(v>0n) { 
+            let found=false; 
+            board=board.map(r=>r.map(c=>{if(!found && c===v){found=true; return 0n;} return c;})); 
+        }
+    }
+
+    function gameLoop() {
+        ctx.fillStyle = "#050a14"; ctx.fillRect(0,0,320,320);
+        board.forEach((r,ri) => r.forEach((v,ci) => {
+            let x = padding + ci*(tileSize+padding), y = padding + ri*(tileSize+padding);
+            ctx.fillStyle = v === 0n ? "#0a192f" : (v === 1n ? "#e0f2fe" : "#ffffff");
+            if(v > 2n) ctx.fillStyle = `hsl(210, 100%, ${Math.min(90, 20 + (v.toString(2).length*5))}%)`;
+            ctx.beginPath(); ctx.roundRect(x,y,tileSize,tileSize,8); ctx.fill();
+            if(v>0n) {
+                ctx.fillStyle = "black";
+                let fs = v.toString().length > 6 ? 9 : 12;
+                ctx.font = `bold ${fs}px sans-serif`; ctx.textAlign="center"; ctx.textBaseline="middle";
+                ctx.fillText(v.toString(), x+tileSize/2, y+tileSize/2);
+            }
+        }));
+        requestAnimationFrame(gameLoop);
+    }
+
+    let tx, ty;
+    window.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; });
+    window.addEventListener('touchend', e => {
+        let dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+        if(Math.abs(dx)>30 || Math.abs(dy)>30) {
+            if(Math.abs(dx)>Math.abs(dy)) move(dx>0?'right':'left'); else move(dy>0?'down':'up');
+        }
+    });
+    window.addEventListener('keydown', e => { if(e.key.includes("Arrow")) move(e.key.replace("Arrow","").toLowerCase()); });
+</script>
+
+<div class="floating-gem" style="left: 50%; top: 40%;">+690M 💎</div><div class="floating-gem" style="left: 50%; top: 40%;">+1.4B 💎</div><div class="floating-gem" style="left: 50%; top: 40%;">+690M 💎</div></body></html>
